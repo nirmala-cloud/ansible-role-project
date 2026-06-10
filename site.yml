@@ -1,0 +1,10 @@
+---
+   - name: Linux Server Provisioning
+     hosts: nodes
+     become: yes
+
+     roles:
+          - users
+          - nginx
+          - app
+

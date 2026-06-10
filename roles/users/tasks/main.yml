@@ -1,0 +1,20 @@
+---
+- name: create users
+  user:
+       name: "{{ item }}"
+       state: present
+  loop: "{{ users }}"
+
+- name: create groups
+  group:
+        name: developer
+        state: present
+       
+- name: add users to group
+  user:
+       name: "{{ item }}"
+       groups: developer
+       append: yes
+  loop: "{{ users }}"
+
+

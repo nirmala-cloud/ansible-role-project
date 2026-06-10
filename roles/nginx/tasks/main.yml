@@ -1,0 +1,13 @@
+---
+- name: install packages
+  dnf:
+     name: "{{ item }}"
+     state: present
+  loop: "{{ packages }}"
+  when: ansible_os_family == "Redhat"
+
+- name: start nginx service
+  service:
+         name: nginx
+         enabled: yes
+         state: started

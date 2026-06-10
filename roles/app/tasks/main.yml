@@ -1,0 +1,26 @@
+---
+- name: create directory
+  file:
+    path: "{{ item }}"
+    state: directory
+  loop: "{{ directories }}"
+
+- name: create file using content
+  copy:
+    dest: "{{ item.dest }}" 
+    content: "{{ item.content}}"
+  loop: "{{ content_files}}"
+
+- name: copy existing files
+  copy:
+     src: "{{ item.src }}"
+     dest: "{{ item.dest }}"
+  loop: "{{ copy_files }}"
+
+- name: create template files
+  template:
+       src: appinfo.j2
+       dest: /opt/company/appinfo.txt
+  notify: restart nginx
+
+   

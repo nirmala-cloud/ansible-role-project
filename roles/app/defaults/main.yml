@@ -1,0 +1,17 @@
+---
+directories:
+           - /opt/project
+           - /opt/project/logs
+           - /opt/company
+
+content_files: 
+       - dest: /opt/company/status.txt
+         content: "Application is running successfully"
+copy_files:
+      - src: welcome.conf
+        dest: /opt/company/config/welocome.conf
+
+app_name: Inventory
+environment: Production
+owner: Nirmala
+version: 1.0
